@@ -105,14 +105,11 @@ def make_routes() -> None:
                     output.write(f"import {mname}\n\n")
                     mwritten = True
                 mstring = f"methods=[{aname.upper()!r}]"
-                if lc_if_win(name) == INDEX:
-                    # index is special name, gets two routes/method
-                    output.write(f"@app.route({rpath!r}, {mstring})\n")
                 htmlname = rpath + name + ROUTE_EXT
                 fname = mname + "." + aname  # function name
-                output.write(f"@app.route({htmlname!r}, {mstring})\n")
-                output.write("def " + mungname(fname) + "():\n")
-                output.write(f"    return {fname}()\n\n")
+                if lc_if_win(name) == INDEX:
+                    output.write(f"app.add_url_rule({rpath!r}, view_func={fname}, {mstring}, endpoint={mungname(mpath+'.'+aname)!r})\n")
+                output.write(f"app.add_url_rule({htmlname!r}, view_func={fname}, {mstring}, endpoint={mungname(fname)!r})\n\n")
 
 def mungname(unmunged: str) -> str:
     return re.sub(r"\W", "_", unmunged)

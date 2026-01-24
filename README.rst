@@ -72,3 +72,9 @@ The ``static`` Directory
 ------------------------
 
 As with stock Flask, this is for serving static files.
+
+The ``lib`` Directory
+---------------------
+
+This is for the common (and non view-specific) Python code called by the
+view-layer ``*.py`` files in ``routes``. The controller code, if you will.
