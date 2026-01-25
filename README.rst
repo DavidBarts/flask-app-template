@@ -2,7 +2,7 @@ Introduction
 ------------
 
 This is what I have come up with (so far) as scaffolding for a Flask-based
-web application I am creating. Of particular note is the appgen script, which
+web application I am creating. Of particular note is the ``appgen`` script, which
 implements simple file-based routing for Flask. It does so by examining the
 ``routes`` subdirectory (actually a Python module), and the files therein,
 and then creating an ``app.py`` file that will launch Flask on those routes.
@@ -27,9 +27,9 @@ during the route generation process.)
 The Files in ``routes``
 -----------------------
 
-There are basically two sorts, Python source code (*.py), and Jinga templates
+There are basically two sorts, Python source code (*.py), and Jinja templates
 (*.html). The two are related by name; e.g. ``foo.html`` will contain the
-templated HTML rendered bu ``foo.py``. The Python source files can contain any
+templated HTML rendered by ``foo.py``. The Python source files can contain any
 code needed to implement the services at that route. The one convention is that
 there must be a top-level function for each HTTP request method supported (e.g.
 you must create a ``get`` function in order for a GET request to be implemented
@@ -56,7 +56,7 @@ route-serving ones.
 Templates, and Templating
 -------------------------
 
-The standard Jinga2 templating engine used by Flask is supported, with the
+The standard Jinja2 templating engine used by Flask is supported, with the
 wrinkle that I have a few helper routines (see ``lib/template.py`` for creating
 a template renderer configured in ways that make more sense to me. Namely, it
 searches the ``routes`` directory first, then ``templates``, allowing me to use

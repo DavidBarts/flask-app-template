@@ -4,7 +4,7 @@ Appgen, a Flask Application Script Generator
 It's always really annoyed me that most Python application frameworks
 are too stupid to use file-based routing. Instead, you have to keep
 repeating yourself, saying that route foo is served by function foo and
-renders the FooData class, over and over again.
+renders the FooData class with the template foo.html, over and over again.
 
 Not only is this frustrating, it is error-prone, especially when
 renaming takes place.
@@ -12,7 +12,7 @@ renaming takes place.
 And there is no excuse. ASP.NET does file-based routing. Next.js does
 file based routing. Java server pages does file based routing. Heck,
 Apache has been doing file based routing since the earliest days of the
-Web. Yet the Python world seems blissfully unaware of this.
+Web. Yet the Python world seems blissfully unaware of this. End of rant.
 
 This script is my solution to that annoyance. It generates a script
 (named app.py by default) that brings up routes defined by Python files
@@ -56,8 +56,8 @@ Name Mangling
 -------------
 
 For a route defined by route/sub/index.html containing support for a GET
-request, appgen will define a route on an automatically-generated
-function named ``routes_sub_index_get`` . Basically, the ``.py``
+request, appgen will define a route on an
+endpoint named ``routes_sub_index_get`` . Basically, the ``.py``
 extension gets stripped off, then every nonalphanumeric character in the
 path is replaced by an underscore. It is possible to creatively create
 directory trees with files in snake_case and directories matching some
@@ -73,4 +73,4 @@ Head and Tail Files
 Because one may want to do more than just serve routes in ``app.py``, appgen
 will look for both an ``app_head.py`` and an ``app_tail.py`` when building
 the routes. These files will be pasted verbatim into the generated ``app.py``
-before and after the route definitions.
+file before and after the route definitions.
